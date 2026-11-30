@@ -25,3 +25,14 @@ jobs:
           gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 \
             --title "Grammable ${GITHUB_REF_NAME}" \
             --generate-notes
+      - name: Rebuild grammable.codenvia.com
+        # Releases created with github.token don't trigger other workflows, so the website
+        # rebuild is called from here. Skipped until the PAGES_DEPLOY_HOOK secret exists.
+        env:
+          PAGES_DEPLOY_HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$PAGES_DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$PAGES_DEPLOY_HOOK" > /dev/null && echo "Website rebuild triggered"
+          else
+            echo "PAGES_DEPLOY_HOOK is not set; skipping website rebuild"
+          fi
