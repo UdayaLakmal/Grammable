@@ -76,7 +76,9 @@ It's a tiny **menu bar app** that turns the AI tools already installed on your M
 | Your own prompts | **Yes** — shareable Markdown presets | Limited |
 | Source code | **Open** | Closed |
 
-> **Reuse what you already have.** If Claude Code, Codex, Gemini, Antigravity or Devin's command-line tool is signed in on your Mac, Grammable simply runs it — on the plan you already pay for. No API keys to paste, nothing new to buy.
+> **Reuse what you already have.** If Claude Code, Codex, Gemini, Antigravity or Devin's command-line tool is signed in on your Mac, Grammable simply runs it, on your own account. No API keys to paste, nothing new to buy.
+>
+> Each provider's own terms and usage limits apply, and you're responsible for following them. Grammable doesn't change or get around any limits.
 
 ### What about Apple's built-in Writing Tools?
 
@@ -97,7 +99,7 @@ macOS has checked spelling since the first Mac OS X and grammar since Mac OS X 1
 - 🎭 **Tone adjustment** — Professional, Friendly, Confident, Concise, Simplify.
 - 🔁 **Rewrite & improve** — clearer, smoother writing with an editable before/after view.
 - 📋 **Format text** — bullet points, email format, or anything you define.
-- 🖱️ **Appears when you select text** — a small **G** button pops up next to your selection; click it for actions. No live typing surveillance.
+- 🖱️ **Appears when you select text** — a small **Grammable** button pops up next to your selection; click it for actions. No live typing surveillance.
 - ⌨️ **Global shortcut `⌃⌥G`** — works even when the pop-up button is turned off.
 - 🧠 **Choose the AI per action** — e.g. on-device Ollama for grammar, Claude for tone.
 - 🆓 **Works with no AI installed** — *Fix Grammar & Spelling* uses the spelling and grammar checker built into macOS, and takes over automatically if your AI isn't installed or running.
@@ -114,7 +116,7 @@ macOS has checked spelling since the first Mac OS X and grammar since Mac OS X 1
 ## How it works
 
 ```
- Select text in any app ──► G button appears ──► pick an action ──► review ──► Replace / Copy
+ Select text in any app ──► button appears ──► pick an action ──► review ──► Replace / Copy
         (Mail, Slack, Notes, Safari, Chrome, Word, VS Code, …)         │
                                                                        ▼
         Claude Code · Codex CLI · Gemini CLI · Antigravity CLI · Devin CLI · Ollama · LM Studio · Apple Intelligence
@@ -122,7 +124,7 @@ macOS has checked spelling since the first Mac OS X and grammar since Mac OS X 1
 ```
 
 1. **Select** some text you wrote — in any app.
-2. Click the **G** button that appears next to it (or press **`⌃⌥G`**).
+2. Click the **Grammable** button that appears next to it (or press **`⌃⌥G`**).
 3. Choose an action: **Fix Grammar & Spelling**, **Make Professional**, **Make Concise**, **Format as Email**… (number keys `1`–`9` work too). The bottom of the menu shows which AI will be used, and a notice with **Set Up Free AI…** appears if none is set up.
 4. **Review** the suggestion:
    - *Grammar fixes* → every change is listed; tick the ones you want.
@@ -189,7 +191,7 @@ Settings opens by itself only on the first launch. After that Grammable starts q
    xattr -dr com.apple.quarantine /Applications/Grammable.app
    ```
 4. Allow **Accessibility** when asked (System Settings → Privacy & Security → Accessibility; on Monterey, System Preferences → Security & Privacy → Privacy → Accessibility). This lets Grammable read your selection and paste the result back.
-5. Look for the **G** icon in the menu bar. Done!
+5. Look for the **Grammable** icon (text lines with a check mark) in the menu bar. Done!
 
 ### Build from source
 
@@ -266,8 +268,16 @@ pbpaste | $G --run professional --backend ollama | pbcopy
 - Selected text is read **locally** to decide whether to show the button. It is sent to an AI **only when you choose an action**, and **only** to the backend you picked.
 - **Password fields are never read.** Terminal and Keychain Access are excluded by default, and you can add any other app in Settings → Privacy.
 - Your **clipboard is restored** after copy/paste fallbacks, and temporary entries are marked so clipboard managers ignore them.
-- CLIs run in an empty temporary folder with tools, MCP servers and project settings **disabled** (Claude Code runs with `--tools "" --strict-mcp-config --setting-sources ""`), so the AI only ever sees the text you selected.
+- Cloud CLIs run in an empty temporary folder and are locked down as far as each one allows:
+  - **Claude Code:** tools, MCP servers and project settings off (`--tools "" --strict-mcp-config --setting-sources ""`)
+  - **Codex:** read-only sandbox (`--sandbox read-only`)
+  - **Gemini:** no tool that needs approval, no extensions (`--approval-mode default --extensions none`)
+  - **Antigravity:** print mode, which can't approve tools
+  - **Devin:** read-only tools only (`--permission-mode normal`)
 - Nothing you write is logged or stored.
+- ⚠️ **Confidential or work text?** Use an on-device backend, or check that your employer allows the cloud AI you picked.
+
+Full details: [**Privacy Policy**](PRIVACY.md).
 
 ## Requirements
 
@@ -326,7 +336,7 @@ The App Store sandbox forbids running other command-line tools and the Accessibi
 </details>
 
 <details>
-<summary><b>The G button doesn't appear.</b></summary>
+<summary><b>The Grammable button doesn't appear.</b></summary>
 
 Check that Grammable is **Enabled** in the menu bar, Accessibility is granted (Settings → General), and the app isn't in the exclusion list (Settings → Privacy). After updating an unsigned build, macOS may require you to remove and re-add Grammable in the Accessibility list. You can always use `⌃⌥G`.
 </details>
@@ -378,6 +388,8 @@ Grammable is free and always will be. If it's useful to you:
 Copyright © 2026 Udaya Lakmal.
 
 Grammable is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License v3.0](LICENSE) or (at your option) any later version.
+
+Grammable is provided **as is, without warranty of any kind** (see sections 15–16 of the license). AI suggestions can be wrong: check them before you use them.
 
 Claude, Codex, Gemini, Antigravity, Devin, Ollama, LM Studio, Apple Intelligence and Apple are trademarks of their respective owners. Grammable is an independent project and is not affiliated with or endorsed by any of them.
 

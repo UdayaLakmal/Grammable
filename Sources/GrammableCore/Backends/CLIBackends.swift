@@ -75,6 +75,9 @@ public struct CodexBackend: CLIBackend {
 
         var args = [
             "exec",
+            // Read-only sandbox even if the user's config allows writes or network: Codex can
+            // only answer, never change files or run commands that touch the Mac.
+            "--sandbox", "read-only",
             "--skip-git-repo-check",
             "--color", "never",
             "--output-last-message", outFile.path,
@@ -107,7 +110,13 @@ public struct GeminiBackend: CLIBackend {
 
     public func complete(_ request: AIRequest) async throws -> String {
         let exe = try requireExecutable()
-        var args: [String] = []
+        var args = [
+            // "default" overrides a user config set to auto_edit or yolo: in non-interactive mode no
+            // tool that needs approval (shell, file writes, web fetch) can run.
+            "--approval-mode", "default",
+            // No extensions, so their tools and MCP servers stay out of the session.
+            "--extensions", "none",
+        ]
         if let model = configuration.model(for: id, override: request.model) { args += ["--model", model] }
         args += ["--prompt", PromptBuilder.combinedPrompt(instructions: request.instructions, text: request.text)]
 
@@ -207,8 +216,9 @@ final class AntigravityStreamParser: @unchecked Sendable {
 // MARK: - Devin CLI
 
 /// Cognition's Devin command-line tool in print mode (`devin -p`), on the user's own account.
-/// Devin has no switch to turn tools off, so it runs with `--permission-mode auto` (read-only tools
-/// only) in Grammable's empty working folder, and the prompt asks for text only.
+/// Devin has no switch to turn tools off, so it runs with `--permission-mode normal` (only read-only
+/// tools are approved; print mode can't approve anything else) in Grammable's empty working folder,
+/// and the prompt asks for text only. "auto" is no longer accepted by current Devin CLIs.
 public struct DevinBackend: CLIBackend {
     public let id = BackendID.devin
     public let configuration: BackendConfiguration
@@ -236,7 +246,7 @@ public struct DevinBackend: CLIBackend {
         var args = [
             "-p",
             "--prompt-file", promptFile.path,
-            "--permission-mode", "auto",
+            "--permission-mode", "normal",
             "--respect-workspace-trust", "false",
             "--process-model", "in-process",
             "--verbosity", "0",

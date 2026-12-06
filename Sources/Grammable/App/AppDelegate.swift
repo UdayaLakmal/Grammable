@@ -135,7 +135,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             popup.showMenu(for: SelectionContext(text: text, app: app, anchor: mouseAnchor, isEditable: true, source: .hotkey))
         } else {
             popup.showMessage("Select some text first",
-                              detail: "Highlight text in any app, then press \(HotKey.defaultDisplay) or click the G button.",
+                              detail: "Highlight text in any app, then press \(HotKey.defaultDisplay) or click the Grammable button.",
                               isError: false, at: mouseAnchor)
         }
     }

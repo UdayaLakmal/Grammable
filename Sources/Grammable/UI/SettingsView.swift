@@ -90,10 +90,12 @@ struct GeneralSettings: View {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Welcome to Grammable 👋").font(.title3.bold())
-                        Text("Select text in any app and click the **G** button, or press **\(HotKey.defaultDisplay)**. Grammable uses AI you already have — Claude Code, Codex, Gemini CLI, Ollama or Apple Intelligence. No account, no subscription.")
+                        Text("Select text in any app and click the **Grammable** button, or press **\(HotKey.defaultDisplay)**. Grammable uses AI you already have — Claude Code, Codex, Gemini CLI, Ollama or Apple Intelligence. No account, no subscription.")
                             .foregroundStyle(.secondary)
                         Text("1. Allow Accessibility below.  2. Pick your AI in **AI Backends**.  3. Select some text and try it.")
                             .font(.callout)
+                        Text("Grammable is free software provided as is, without warranty. AI can make mistakes: check each suggestion before you use it.")
+                            .font(.caption).foregroundStyle(.secondary)
                         Button("Got it") { settings.hasCompletedOnboarding = true }
                     }
                     .padding(.vertical, 4)
@@ -106,7 +108,7 @@ struct GeneralSettings: View {
                         Image(systemName: "menubar.rectangle").font(.title2).foregroundStyle(.orange)
                         VStack(alignment: .leading, spacing: 4) {
                             Text("The Grammable menu bar icon is hidden behind the notch").font(.headline)
-                            Text("Your menu bar is full, so macOS hides the newest icons behind the camera. Grammable still works: select text for the G button, or press \(HotKey.defaultDisplay). To see the icon, quit some menu bar apps or hold ⌘ and drag icons off the menu bar. Open Grammable again any time to reach these settings.")
+                            Text("Your menu bar is full, so macOS hides the newest icons behind the camera. Grammable still works: select text for the Grammable button, or press \(HotKey.defaultDisplay). To see the icon, quit some menu bar apps or hold ⌘ and drag icons off the menu bar. Open Grammable again any time to reach these settings.")
                                 .font(.caption).foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -138,7 +140,7 @@ struct GeneralSettings: View {
 
             Section("Behavior") {
                 Toggle("Enable Grammable", isOn: $settings.isEnabled)
-                Toggle("Show the G button when I select text", isOn: $settings.popupOnSelection)
+                Toggle("Show the Grammable button when I select text", isOn: $settings.popupOnSelection)
                     .disabled(!settings.isEnabled)
                 HStack {
                     Text("Minimum selection: \(settings.minSelectionLength) characters")
@@ -210,6 +212,8 @@ struct BackendSettings: View {
                     }
                 }
                 Text("Presets can override this — e.g. on-device for grammar, Claude for tone. Without any AI, grammar and spelling fixes use the macOS spell checker. Grammable has no servers and no subscription.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Text("Cloud AI tools (Claude Code, Codex, Gemini, Antigravity, Devin) run under your own account and their provider's terms. You're responsible for following those terms; Grammable doesn't change or get around any usage limits.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 
@@ -381,15 +385,18 @@ struct PrivacySettings: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Grammable has no servers, no analytics and no account.", systemImage: "lock.shield")
                     Label("Password fields are never read.", systemImage: "key.slash")
-                    Label("Your text goes only to the AI backend you choose: on-device (Ollama, LM Studio, Apple) or the agent CLI you signed in to (Claude Code, Codex, Gemini).", systemImage: "arrow.triangle.branch")
+                    Label("Your text goes only to the AI backend you choose: on-device (Ollama, LM Studio, Apple Intelligence, macOS spell checker) or the cloud CLI you signed in to (Claude Code, Codex, Gemini, Antigravity, Devin).", systemImage: "arrow.triangle.branch")
                     Label("Your clipboard is restored after copying or pasting.", systemImage: "doc.on.clipboard")
+                    Label("Confidential or work text? Use an on-device backend, or check that your employer allows the cloud AI you picked.", systemImage: "building.2")
+                        .foregroundStyle(.orange)
+                    Link("Read the full privacy policy", destination: Brand.privacyURL)
                 }
                 .font(.callout)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(4)
             }
 
-            Text("Never show the G button in these apps").font(.headline)
+            Text("Never show the Grammable button in these apps").font(.headline)
             List(selection: $selection) {
                 ForEach(settings.excludedBundleIDs, id: \.self) { id in
                     HStack {
@@ -460,6 +467,7 @@ struct AboutView: View {
                 Link("GitHub", destination: Brand.repositoryURL)
                 Link("Report an issue", destination: Brand.issuesURL)
                 Link("Check for updates", destination: Brand.releasesURL)
+                Link("Privacy policy", destination: Brand.privacyURL)
             }
             Link(destination: Brand.sponsorURL) {
                 Label("Buy me a coffee on Ko-fi", systemImage: "cup.and.saucer.fill")
@@ -467,8 +475,12 @@ struct AboutView: View {
             .buttonStyle(.borderedProminent)
             .tint(.pink)
             Spacer()
+            Text("Provided as is, without warranty. AI suggestions can be wrong: check them before you use them.")
+                .font(.caption).foregroundStyle(.secondary)
             Text("Copyright © 2026 Udaya Lakmal · Licensed under GPL-3.0")
                 .font(.caption).foregroundStyle(.tertiary)
+            Text("Claude, Codex, Gemini, Antigravity, Devin, Ollama and Apple Intelligence are trademarks of their owners. Grammable is not affiliated with or endorsed by them.")
+                .font(.caption2).foregroundStyle(.tertiary).multilineTextAlignment(.center)
         }
         .padding(30)
         .frame(maxWidth: .infinity)

@@ -3,7 +3,7 @@
 import Foundation
 
 /// Tiny troubleshooting log at ~/Library/Logs/Grammable/Grammable.log.
-/// It records *why* the G button did or didn't appear (permission, app, field type,
+/// It records *why* the Grammable button did or didn't appear (permission, app, field type,
 /// selection length) and NEVER the text you select or write.
 enum DiagnosticLog {
     static let url: URL = {

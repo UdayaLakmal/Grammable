@@ -50,30 +50,27 @@ ctx.drawRadialGradient(glow, startCenter: CGPoint(x: tile.minX + 200, y: tile.ma
                        endCenter: CGPoint(x: tile.minX + 200, y: tile.maxY - 160), endRadius: 560, options: [])
 ctx.restoreGState()
 
-// The "G": a thick rounded arc with a crossbar that ends in a checkmark tick.
-let center = CGPoint(x: S / 2 - 18, y: S / 2 - 6)
-let r: CGFloat = 236
-let stroke: CGFloat = 96
+// The mark: three lines of text, the last one short and followed by a check mark
+// (same shape as Brand.drawMark in the app, mapped into a 560pt box).
+let box = CGRect(x: 222, y: 212, width: 560, height: 560)
+func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: box.minX + x * box.width, y: box.minY + y * box.height) }
 
 ctx.saveGState()
 ctx.setShadow(offset: CGSize(width: 0, height: -10), blur: 22, color: color(0x2A0A5E, 0.45))
 ctx.setStrokeColor(color(0xFFFFFF))
-ctx.setLineWidth(stroke)
+ctx.setLineWidth(box.width * 0.115)
 ctx.setLineCap(.round)
 ctx.setLineJoin(.round)
 
-let g = CGMutablePath()
-// Arc from the upper-right opening, counter-clockwise around to the lower right.
-g.addArc(center: center, radius: r, startAngle: .pi * 0.25, endAngle: -.pi * 0.08, clockwise: false)
-ctx.addPath(g)
-ctx.strokePath()
-
-// Crossbar turning into a check mark: starts inside the G, dips, then flicks up and out.
-let check = CGMutablePath()
-check.move(to: CGPoint(x: center.x + 20, y: center.y - 8))
-check.addLine(to: CGPoint(x: center.x + 118, y: center.y - 96))
-check.addLine(to: CGPoint(x: center.x + 330, y: center.y + 150))
-ctx.addPath(check)
+let mark = CGMutablePath()
+for (y, end) in [(CGFloat(0.76), CGFloat(0.66)), (0.50, 0.58), (0.24, 0.30)] {
+    mark.move(to: p(0.10, y))
+    mark.addLine(to: p(end, y))
+}
+mark.move(to: p(0.46, 0.30))
+mark.addLine(to: p(0.60, 0.15))
+mark.addLine(to: p(0.92, 0.50))
+ctx.addPath(mark)
 ctx.strokePath()
 ctx.restoreGState()
 

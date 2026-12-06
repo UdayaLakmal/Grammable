@@ -53,14 +53,10 @@ struct TriggerButton: View {
     var body: some View {
         Button(action: coordinator.openMenu) {
             ZStack {
-                Circle().fill(Brand.gradient)
-                Text("G")
-                    .font(.system(size: 15, weight: .heavy, design: .rounded))
+                RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Brand.gradient)
+                Image(nsImage: Brand.markImage(size: 18))
+                    .renderingMode(.template)
                     .foregroundStyle(.white)
-                Image(systemName: "sparkle")
-                    .font(.system(size: 7, weight: .bold))
-                    .foregroundStyle(.white)
-                    .offset(x: 7, y: -7)
             }
             .frame(width: 28, height: 28)
             .scaleEffect(coordinator.isHoveringTrigger ? 1.12 : 1)
