@@ -316,7 +316,7 @@ struct PresetSettings: View {
             List {
                 ForEach(presets) { preset in
                     HStack {
-                        Image(systemName: preset.icon).frame(width: 20).foregroundStyle(Brand.gradient)
+                        Image(systemName: preset.icon).frame(width: 20).foregroundStyle(Brand.textGradient)
                         VStack(alignment: .leading) {
                             Text(preset.name)
                             Text("\(preset.mode == .fix ? "Accept / reject changes" : "Before / after") · \(GrammableEngine.resolveBackend(for: preset, default: settings.defaultBackend).displayName)\(preset.isBuiltIn ? " · built-in" : BuiltInPresets.all.contains { $0.id == preset.id } ? " · customized" : "")")
@@ -459,7 +459,7 @@ struct AboutView: View {
     var body: some View {
         VStack(spacing: 12) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
-            Text("Grammable").font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Brand.gradient)
+            Text("Grammable").font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Brand.textGradient)
             Text("Version \(Brand.version)").foregroundStyle(.secondary)
             Text("Free, open-source AI writing assistant for macOS.\nNo subscription. No account. Uses the AI you already have.")
                 .multilineTextAlignment(.center)

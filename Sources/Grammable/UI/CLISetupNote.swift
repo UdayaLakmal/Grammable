@@ -38,7 +38,7 @@ struct CLISetupNote: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Image(systemName: "terminal").foregroundStyle(Brand.gradient).font(.title3)
+                Image(systemName: "terminal").foregroundStyle(Brand.textGradient).font(.title3)
                 Text("Use an AI subscription you already have").font(.headline)
             }
             Text("Grammable talks to Claude Code, Codex, Gemini, Antigravity and Devin through their **command-line tools**. Installing only the desktop app isn't enough: install the command-line tool, run it once in Terminal to sign in, then click Refresh.")

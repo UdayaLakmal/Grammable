@@ -129,7 +129,7 @@ struct OfflineAISetupView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Image(systemName: "lock.laptopcomputer").foregroundStyle(Brand.gradient).font(.title3)
+                Image(systemName: "lock.laptopcomputer").foregroundStyle(Brand.textGradient).font(.title3)
                 Text("Free offline AI").font(.headline)
                 Spacer()
                 stepLabel

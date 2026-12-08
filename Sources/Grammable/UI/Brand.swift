@@ -13,6 +13,28 @@ enum Brand {
         colors: [indigo, violet, pink], startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
+    /// For text and symbols drawn on the window background: the brand gradient in light mode,
+    /// a lighter version in dark mode so it stays readable. Fills (the pop-up button, a
+    /// hovered menu row) keep `gradient`, which carries white content.
+    static let textGradient = LinearGradient(
+        colors: [
+            adaptive(light: 0x4F46E5, dark: 0xA5B4FC),
+            adaptive(light: 0x9333EA, dark: 0xD0A6FF),
+            adaptive(light: 0xEC4899, dark: 0xF9A8D4),
+        ],
+        startPoint: .topLeading, endPoint: .bottomTrailing
+    )
+
+    private static func adaptive(light: UInt32, dark: UInt32) -> Color {
+        func ns(_ hex: UInt32) -> NSColor {
+            NSColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                    blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        }
+        return Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? ns(dark) : ns(light)
+        })
+    }
+
     static let repositoryURL = URL(string: "https://github.com/UdayaLakmal/Grammable")!
     static let releasesURL = URL(string: "https://github.com/UdayaLakmal/Grammable/releases")!
     static let issuesURL = URL(string: "https://github.com/UdayaLakmal/Grammable/issues")!

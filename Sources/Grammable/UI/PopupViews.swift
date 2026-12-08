@@ -84,7 +84,7 @@ struct ActionMenuView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
                 Text("Grammable").font(.system(size: 12, weight: .bold, design: .rounded))
-                    .foregroundStyle(Brand.gradient)
+                    .foregroundStyle(Brand.textGradient)
                 Text("· \(wordCount) word\(wordCount == 1 ? "" : "s")")
                     .font(.system(size: 11)).foregroundStyle(.secondary)
                 Spacer()
@@ -135,7 +135,7 @@ struct ActionMenuView: View {
                 Image(systemName: preset.icon)
                     .font(.system(size: 12, weight: .medium))
                     .frame(width: 18)
-                    .foregroundStyle(hovered == preset.id ? AnyShapeStyle(.white) : AnyShapeStyle(Brand.gradient))
+                    .foregroundStyle(hovered == preset.id ? AnyShapeStyle(.white) : AnyShapeStyle(Brand.textGradient))
                 Text(preset.name).font(.system(size: 13))
                 Spacer(minLength: 8)
                 if backend != coordinator.defaultBackend {
@@ -255,7 +255,7 @@ struct ReviewView: View {
 
     private var header: some View {
         HStack(spacing: 6) {
-            Image(systemName: result.preset.icon).foregroundStyle(Brand.gradient)
+            Image(systemName: result.preset.icon).foregroundStyle(Brand.textGradient)
             Text(result.preset.name).font(.system(size: 13, weight: .semibold))
             PrivacyBadge(backend: result.backend)
             Text(String(format: "%.1fs", result.duration)).font(.system(size: 10)).foregroundStyle(.tertiary)
@@ -413,7 +413,7 @@ struct ChangeRow: View {
         Button(action: toggle) {
             HStack(spacing: 8) {
                 Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isOn ? AnyShapeStyle(Brand.gradient) : AnyShapeStyle(Color.secondary))
+                    .foregroundStyle(isOn ? AnyShapeStyle(Brand.textGradient) : AnyShapeStyle(Color.secondary))
                 if !change.isInsertion {
                     Text(visible(change.original)).strikethrough().foregroundStyle(.red.opacity(0.8))
                 }
