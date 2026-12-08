@@ -24,45 +24,37 @@ enum Brand {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
     }
 
-    /// Draws the Grammable mark (three lines of text, the last one ticked, and a spark) in
-    /// black inside `rect`. Used by the menu bar icon and the pop-up button; the app icon
+    /// Draws the Grammable mark (a speech bubble with a "G" cut out of it) in black inside
+    /// `rect`. Used by the menu bar icon and the pop-up button; the app icon
     /// (scripts/make-icon.swift) draws the same shape.
     static func drawMark(in rect: NSRect) {
-        func p(_ x: CGFloat, _ y: CGFloat) -> NSPoint {
-            NSPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
+        guard let ctx = NSGraphicsContext.current?.cgContext else { return }
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
         }
-        NSColor.black.set()
-        let width = rect.width * 0.115
-        for (y, end) in [(CGFloat(0.76), CGFloat(0.66)), (0.50, 0.58), (0.24, 0.30)] {
-            let line = NSBezierPath()
-            line.move(to: p(0.10, y))
-            line.line(to: p(end, y))
-            line.lineWidth = width
-            line.lineCapStyle = .round
-            line.stroke()
-        }
-        let check = NSBezierPath()
-        check.move(to: p(0.46, 0.30))
-        check.line(to: p(0.60, 0.15))
-        check.line(to: p(0.92, 0.50))
-        check.lineWidth = width
-        check.lineCapStyle = .round
-        check.lineJoinStyle = .round
-        check.stroke()
+        ctx.saveGState()
+        ctx.beginTransparencyLayer(auxiliaryInfo: nil)
+        ctx.setFillColor(NSColor.black.cgColor)
+        let box = CGRect(origin: p(0.04, 0.22), size: CGSize(width: rect.width * 0.92, height: rect.height * 0.70))
+        ctx.addPath(CGPath(roundedRect: box, cornerWidth: rect.width * 0.22, cornerHeight: rect.width * 0.22, transform: nil))
+        let tail = CGMutablePath()
+        tail.move(to: p(0.22, 0.26)); tail.addLine(to: p(0.14, 0.04)); tail.addLine(to: p(0.46, 0.26)); tail.closeSubpath()
+        ctx.addPath(tail)
+        ctx.fillPath()
 
-        // Four-point spark in the top-right corner: the "AI" hint.
-        let c = p(0.88, 0.82), r = rect.width * 0.17, w = rect.width * 0.045
-        let spark = NSBezierPath()
-        spark.move(to: NSPoint(x: c.x, y: c.y + r))
-        spark.line(to: NSPoint(x: c.x + w, y: c.y + w))
-        spark.line(to: NSPoint(x: c.x + r, y: c.y))
-        spark.line(to: NSPoint(x: c.x + w, y: c.y - w))
-        spark.line(to: NSPoint(x: c.x, y: c.y - r))
-        spark.line(to: NSPoint(x: c.x - w, y: c.y - w))
-        spark.line(to: NSPoint(x: c.x - r, y: c.y))
-        spark.line(to: NSPoint(x: c.x - w, y: c.y + w))
-        spark.close()
-        spark.fill()
+        // The "G", cut out of the bubble.
+        ctx.setBlendMode(.clear)
+        let size = rect.height * 0.56
+        let base = NSFont.systemFont(ofSize: size, weight: .black)
+        let font = base.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: size) } ?? base
+        let line = CTLineCreateWithAttributedString(
+            NSAttributedString(string: "G", attributes: [.font: font, .foregroundColor: NSColor.black]))
+        let bounds = CTLineGetImageBounds(line, ctx)
+        let center = p(0.50, 0.57)
+        ctx.textPosition = CGPoint(x: center.x - bounds.midX, y: center.y - bounds.midY)
+        CTLineDraw(line, ctx)
+        ctx.endTransparencyLayer()
+        ctx.restoreGState()
     }
 
     /// The mark as a template image, tinted by SwiftUI's foreground style.

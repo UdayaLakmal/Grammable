@@ -50,46 +50,33 @@ ctx.drawRadialGradient(glow, startCenter: CGPoint(x: tile.minX + 200, y: tile.ma
                        endCenter: CGPoint(x: tile.minX + 200, y: tile.maxY - 160), endRadius: 560, options: [])
 ctx.restoreGState()
 
-// The mark: three lines of text, the last one short and followed by a check mark
-// (same shape as Brand.drawMark in the app, mapped into a 560pt box).
-let box = CGRect(x: 222, y: 212, width: 560, height: 560)
+// The mark: a speech bubble with a "G" cut out of it (same shape as Brand.drawMark in the
+// app, mapped into a 560pt box).
+let box = CGRect(x: 232, y: 232, width: 560, height: 560)
 func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: box.minX + x * box.width, y: box.minY + y * box.height) }
 
 ctx.saveGState()
 ctx.setShadow(offset: CGSize(width: 0, height: -10), blur: 22, color: color(0x2A0A5E, 0.45))
-ctx.setStrokeColor(color(0xFFFFFF))
-ctx.setLineWidth(box.width * 0.115)
-ctx.setLineCap(.round)
-ctx.setLineJoin(.round)
+ctx.beginTransparencyLayer(auxiliaryInfo: nil)
+ctx.setFillColor(color(0xFFFFFF))
+let bubble = CGRect(origin: p(0.04, 0.22), size: CGSize(width: box.width * 0.92, height: box.height * 0.70))
+ctx.addPath(CGPath(roundedRect: bubble, cornerWidth: box.width * 0.22, cornerHeight: box.width * 0.22, transform: nil))
+let tail = CGMutablePath()
+tail.move(to: p(0.22, 0.26)); tail.addLine(to: p(0.14, 0.04)); tail.addLine(to: p(0.46, 0.26)); tail.closeSubpath()
+ctx.addPath(tail)
+ctx.fillPath()
 
-let mark = CGMutablePath()
-for (y, end) in [(CGFloat(0.76), CGFloat(0.66)), (0.50, 0.58), (0.24, 0.30)] {
-    mark.move(to: p(0.10, y))
-    mark.addLine(to: p(end, y))
-}
-mark.move(to: p(0.46, 0.30))
-mark.addLine(to: p(0.60, 0.15))
-mark.addLine(to: p(0.92, 0.50))
-ctx.addPath(mark)
-ctx.strokePath()
-ctx.restoreGState()
-
-// Sparkle (four-point star) at top-right: the "AI" hint.
-func sparkle(at c: CGPoint, size r: CGFloat, waist: CGFloat, fill: CGColor) {
-    let p = CGMutablePath()
-    p.move(to: CGPoint(x: c.x, y: c.y + r))
-    p.addQuadCurve(to: CGPoint(x: c.x + r, y: c.y), control: CGPoint(x: c.x + waist, y: c.y + waist))
-    p.addQuadCurve(to: CGPoint(x: c.x, y: c.y - r), control: CGPoint(x: c.x + waist, y: c.y - waist))
-    p.addQuadCurve(to: CGPoint(x: c.x - r, y: c.y), control: CGPoint(x: c.x - waist, y: c.y - waist))
-    p.addQuadCurve(to: CGPoint(x: c.x, y: c.y + r), control: CGPoint(x: c.x - waist, y: c.y + waist))
-    ctx.addPath(p)
-    ctx.setFillColor(fill)
-    ctx.fillPath()
-}
-ctx.saveGState()
-ctx.setShadow(offset: .zero, blur: 30, color: color(0xFFF7AE, 0.9))
-sparkle(at: CGPoint(x: 742, y: 748), size: 92, waist: 14, fill: color(0xFFF3B0))
-sparkle(at: CGPoint(x: 846, y: 826), size: 32, waist: 7, fill: color(0xFFFFFF, 0.95))
+ctx.setBlendMode(.clear)
+let size = box.height * 0.56
+let base = NSFont.systemFont(ofSize: size, weight: .black)
+let font = base.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: size) } ?? base
+let line = CTLineCreateWithAttributedString(
+    NSAttributedString(string: "G", attributes: [.font: font, .foregroundColor: NSColor.black]))
+let bounds = CTLineGetImageBounds(line, ctx)
+let center = p(0.50, 0.57)
+ctx.textPosition = CGPoint(x: center.x - bounds.midX, y: center.y - bounds.midY)
+CTLineDraw(line, ctx)
+ctx.endTransparencyLayer()
 ctx.restoreGState()
 
 NSGraphicsContext.restoreGraphicsState()

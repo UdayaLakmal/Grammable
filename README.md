@@ -191,7 +191,7 @@ Settings opens by itself only on the first launch. After that Grammable starts q
    xattr -dr com.apple.quarantine /Applications/Grammable.app
    ```
 4. Allow **Accessibility** when asked (System Settings → Privacy & Security → Accessibility; on Monterey, System Preferences → Security & Privacy → Privacy → Accessibility). This lets Grammable read your selection and paste the result back.
-5. Look for the **Grammable** icon (text lines with a check mark) in the menu bar. Done!
+5. Look for the **Grammable** icon (a speech bubble with a G) in the menu bar. Done!
 
 ### Build from source
 

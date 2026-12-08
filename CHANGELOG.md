@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Described as an AI writing assistant (not just a grammar checker) in the About tab and `--help`
-- New app, menu bar and pop-up icon: lines of text with a check mark, replacing the "G"
+- New app, menu bar and pop-up icon: a speech bubble with a "G" cut out of it
 - Fixed: Devin backend failed because current Devin CLIs no longer accept `--permission-mode auto`; it now uses `normal` (read-only tools only)
 - Codex now runs in a read-only sandbox, and Gemini with default approval mode and no extensions, even if your own config allows more
 - New [Privacy Policy](PRIVACY.md), linked from Settings › Privacy and About
