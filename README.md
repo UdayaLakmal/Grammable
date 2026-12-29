@@ -124,7 +124,7 @@ macOS has checked spelling since the first Mac OS X and grammar since Mac OS X 1
 ```
 
 1. **Select** some text you wrote — in any app.
-2. Click the **Grammable** button that appears next to it (or press **`⌃⌥G`**).
+2. Click the **Grammable** button <img src="docs/icon-256.png" width="20" alt="speech bubble with a G" /> that appears next to it (or press **`⌃⌥G`**).
 3. Choose an action: **Fix Grammar & Spelling**, **Make Professional**, **Make Concise**, **Format as Email**… (number keys `1`–`9` work too). The bottom of the menu shows which AI will be used, and a notice with **Set Up Free AI…** appears if none is set up.
 4. **Review** the suggestion:
    - *Grammar fixes* → every change is listed; tick the ones you want.
