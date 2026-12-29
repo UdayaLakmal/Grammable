@@ -145,7 +145,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func setUpStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = Brand.menuBarImage(enabled: settings.isEnabled)
-        statusItem.button?.toolTip = "Grammable"
+        // No toolTip: macOS shows a status item's tooltip whenever the pointer crosses where
+        // the item sits, even when the menu bar is auto-hidden (full screen) or the item is
+        // tucked behind the notch, so "Grammable" popped up at seemingly random spots.
+        // VoiceOver still gets the name from the image's accessibilityDescription.
         statusItem.autosaveName = "GrammableStatusItem"
         statusItem.menu = buildMenu()
     }
